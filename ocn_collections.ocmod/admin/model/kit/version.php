@@ -33,6 +33,16 @@ class Version extends \Opencart\System\Engine\Model {
 		$data['version'] = $package->version() ?: $package->rawVersion();
 		$data['prerelease'] = SemVer::valid($data['version']) && SemVer::prerelease($data['version']);
 		$data['kit_version'] = is_string($kit['version'] ?? null) ? $kit['version'] : '';
+		// Read the installer record only. The editor does not need any theme files.
+		$this->load->model('setting/extension');
+		$theme = $this->model_setting_extension->getExtensionByCode('theme', 'ai_simple');
+		$data['theme_version'] = '';
+
+		if (!empty($theme['extension'])) {
+			$install = $this->model_setting_extension->getInstallByCode($theme['extension']);
+			$data['theme_version'] = !empty($install['status']) ? (string)$install['version'] : '';
+		}
+
 		$data['check'] = $package->check();
 		$data['release'] = $package->release();
 		$data['url'] = $this->url->link($route . '.release', 'user_token=' . $this->session->data['user_token']);

@@ -2,6 +2,7 @@
 $_['text_product'] = 'Version';
 $_['text_package'] = 'Package';
 $_['text_prerelease'] = 'Pre-release';
+$_['text_theme'] = 'AI Simple theme';
 $_['text_kit'] = 'OCN kit';
 $_['text_opencart'] = 'OpenCart';
 $_['text_php'] = 'PHP';

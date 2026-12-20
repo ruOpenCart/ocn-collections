@@ -12,6 +12,12 @@
         <th scope="row">{{ text_product }}</th>
         <td class="fw-semibold">{{ version }}{% if prerelease %} <span class="badge text-bg-warning">{{ text_prerelease }}</span>{% endif %}</td>
       </tr>
+      {% if theme_version %}
+      <tr>
+        <th scope="row">{{ text_theme }}</th>
+        <td data-ocn-theme-version>{{ theme_version|e }}</td>
+      </tr>
+      {% endif %}
       {% if kit_version %}
       <tr>
         <th scope="row">{{ text_kit }}</th>

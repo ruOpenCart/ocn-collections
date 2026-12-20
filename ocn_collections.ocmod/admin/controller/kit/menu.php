@@ -94,7 +94,8 @@ class Menu extends \Opencart\System\Engine\Controller {
 		$children = &$data['menus'][$section]['children'];
 
 		foreach ($children as $child) {
-			if (($child['id'] ?? '') === $item['id']) {
+			// Older themes can already provide a direct link without an item id.
+			if (($child['id'] ?? '') === $item['id'] || ($item['href'] !== '' && ($child['href'] ?? '') === $item['href'])) {
 				return;
 			}
 		}
