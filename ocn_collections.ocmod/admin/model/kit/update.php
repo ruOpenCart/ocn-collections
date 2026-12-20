@@ -2,6 +2,7 @@
 namespace Opencart\Admin\Model\Extension\OcnCollections\Kit;
 
 use Opencart\System\Library\Extension\OcnCollections\Kit\Package;
+use Opencart\System\Library\Extension\OcnCollections\Kit\Version;
 
 require_once DIR_EXTENSION . 'ocn_collections/system/library/kit/package.php';
 
@@ -36,6 +37,8 @@ class Update extends \Opencart\System\Engine\Model {
 			$this->check(flock($lock, LOCK_EX | LOCK_NB), 'Update already in progress');
 			$installed = $this->installation($route);
 			$this->check($installed['version'] === $expected, 'Installed version changed');
+			$this->check(Version::valid($version), 'Invalid release version');
+			$this->check(Version::compare($version, $expected) !== 0, 'Release already installed');
 
 			$id = bin2hex(random_bytes(8));
 			$work = DIR_EXTENSION . '.' . $code . '-' . $id;

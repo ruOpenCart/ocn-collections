@@ -24,8 +24,8 @@ final class Version {
 		}
 
 		for ($i = 1; $i <= 3; $i++) {
-			if ((int)$x[$i] !== (int)$y[$i]) {
-				return (int)$x[$i] <=> (int)$y[$i];
+			if ($x[$i] !== $y[$i]) {
+				return self::compareDigits($x[$i], $y[$i]);
 			}
 		}
 
@@ -48,7 +48,7 @@ final class Version {
 				return $numeric ? -1 : 1;
 			}
 
-			$result = $numeric ? (int)$part <=> (int)$other : strcmp($part, $other);
+			$result = $numeric ? self::compareDigits($part, $other) : strcmp($part, $other);
 
 			if ($result !== 0) {
 				return $result <=> 0;
@@ -56,6 +56,11 @@ final class Version {
 		}
 
 		return count($left) < count($right) ? -1 : 0;
+	}
+
+	// SemVer numeric identifiers have no size limit and no leading zeros.
+	private static function compareDigits(string $a, string $b): int {
+		return (strlen($a) <=> strlen($b)) ?: (strcmp($a, $b) <=> 0);
 	}
 
 	/**
