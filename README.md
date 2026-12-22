@@ -1,5 +1,13 @@
 # OCN: Товарные подборки для OpenCart 4.1
 
+> **Вы используете это ПО на свой страх и риск. Автор не несёт никакой ответственности**
+>
+> Изменения могут скрыть подборки и изменить состав товаров на витрине. Сначала проверьте действие на тестовом магазине. Применяйте изменения в действующем магазине, только если понимаете последствия. Перед опасной операцией сделайте независимую резервную копию файлов и базы данных.
+>
+> **You use this software at your own risk. The author accepts no liability whatsoever.**
+>
+> Changes may hide collections or change the products shown. Test the action on a test store first. Proceed on a live store only if you understand the consequences. Make an independent backup of the files and database before any destructive action.
+
 [Версия 1.0.0](CHANGELOG.md) · OpenCart 4.1.0.4 · PHP от 8.1 · `ocn_collections.ocmod.zip`
 
 Модуль выводит подборки товаров вкладками: новинки, акции, хиты продаж, товары, выбранные вручную, товары из той же категории и недавно просмотренные. Если подборка одна, вкладки не показываются. Карточки товаров, цены, налоги и скидки выводит сам OpenCart, поэтому подборки выглядят так же, как штатные модули «Новинки», «Акции» и «Хиты продаж». Переключатель вкладок без jQuery и Bootstrap JS: небольшие CSS и JS подключаются самим модулем.

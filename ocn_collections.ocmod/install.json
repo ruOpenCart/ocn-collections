@@ -2,8 +2,8 @@
   "name": "OCN: Product Collections",
   "description": "Товарные подборки для OpenCart 4.1: вкладки с новинками, акциями, хитами продаж, ручным выбором, товарами из той же категории и недавно просмотренными. Работает со штатной темой и с AI Simple, без jQuery.",
   "code": "ocn_collections",
-  "version": "1.0.1-beta.1",
-  "ocn_schema": {"format": 1, "from": ["1.0.0"], "tables": []},
+  "version": "1.0.1-beta.2",
+  "ocn_schema": {"format": 1, "from": ["1.0.0", "1.0.1-beta.1"], "tables": []},
   "author": "OCN",
   "link": "https://github.com/ruOpenCart/ocn-collections",
   "compatibility": {
@@ -12,6 +12,10 @@
     "php_min": "8.1"
   },
   "ocn": {
+    "notice": {
+      "ru-ru": "Изменения могут скрыть подборки и изменить состав товаров на витрине.",
+      "en-gb": "Changes may hide collections or change the products shown."
+    },
     "release": {
       "repository": "ruOpenCart/ocn-collections",
       "asset": "ocn_collections.ocmod.zip"
